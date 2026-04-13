@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio pessoal de Antonio — desenvolvimento web e tecnologia.">
+  <title>Antonio | Portfólio</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --text: #e8eef4;
+      --muted: #8b9cb3;
+      --accent: #3d9cf5;
+      --accent-soft: rgba(61, 156, 245, 0.15);
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 12px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: min(1100px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .logo:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 4rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.85rem, 5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* Sections */
+    main section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    main h2 {
+      margin: 0 0 1.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Sobre */
+    #sobre .about-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      #sobre .about-grid {
+        grid-template-columns: 280px 1fr;
+      }
+    }
+
+    .profile-wrap {
+      justify-self: center;
+    }
+
+    @media (min-width: 768px) {
+      .profile-wrap {
+        justify-self: start;
+      }
+    }
+
+    .profile-wrap img {
+      width: min(260px, 70vw);
+      border-radius: 50%;
+      border: 3px solid var(--accent-soft);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    #sobre p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    #sobre p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Habilidades */
+    .skills-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 600px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .skill-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Projetos */
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card figure {
+      margin: 0;
+      aspect-ratio: 16 / 10;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-card .body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .project-card p {
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .project-card .link {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Contato */
+    #contato form {
+      max-width: 520px;
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    button[type="submit"] {
+      justify-self: start;
+      padding: 0.85rem 1.75rem;
+      font: inherit;
+      font-weight: 600;
+      color: var(--bg);
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer .social {
+      margin: 0 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    footer .social a {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="logo" href="#">Antonio</a>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <h1>Antonio</h1>
+      <p class="tagline">Desenvolvimento Web | Entusiasta de Tecnologia</p>
+    </div>
+  </div>
+
+  <main>
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <div class="container">
+        <h2 id="titulo-sobre">Sobre mim</h2>
+        <div class="about-grid">
+          <div class="profile-wrap">
+            <img
+              src="images/perfil.png"
+              alt="Retrato profissional de Antonio, terno azul marinho e gravata preta."
+              width="260"
+              height="260"
+            >
+          </div>
+          <div>
+            <p>
+              Sou estudante de tecnologia com paixão por programação e por entender como
+              soluções digitais melhoram o dia a dia das pessoas. Gosto de aprender na prática,
+              experimentar projetos e evoluir passo a passo na construção de interfaces e
+              lógica de aplicações.
+            </p>
+            <p>
+              Este portfólio reúne um pouco da minha jornada: habilidades que estou
+              desenvolvendo, projetos acadêmicos e pessoais, e uma forma simples de entrar em
+              contato comigo. Estou sempre aberto a novos desafios e aprendizados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" aria-labelledby="titulo-habilidades">
+      <div class="container">
+        <h2 id="titulo-habilidades">Habilidades</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>HTML &amp; CSS</h3>
+            <p>Estrutura semântica, layouts responsivos e estilização com foco em clareza e acessibilidade.</p>
+          </article>
+          <article class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Interatividade no front-end, manipulação do DOM e bases para frameworks no futuro.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Git &amp; GitHub</h3>
+            <p>Controle de versão, branches e colaboração em repositórios de código.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Python</h3>
+            <p>Lógica de programação, scripts e interesse em expandir para dados e back-end.</p>
+          </article>
+          <article class="skill-card">
+            <h3>SQL</h3>
+            <p>Consultas, modelagem básica e entendimento de bancos de dados relacionais.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Design responsivo</h3>
+            <p>Adaptação de layouts para celular, tablet e desktop com boa legibilidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <div class="container">
+        <h2 id="titulo-projetos">Projetos</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+                alt="Tela com gráficos e análise de dados."
+                width="800"
+                height="500"
+                loading="lazy"
+              >
+            </figure>
+            <div class="body">
+              <h3>Landing page acadêmica</h3>
+              <p>Página estática com HTML e CSS, navegação interna e seções para apresentação de conteúdo.</p>
+              <a class="link" href="#" aria-label="Ver projeto Landing page acadêmica (em breve)">Ver projeto →</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <figure>
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80"
+                alt="Mesa com laptop e código na tela."
+                width="800"
+                height="500"
+                loading="lazy"
+              >
+            </figure>
+            <div class="body">
+              <h3>Formulário e validação</h3>
+              <p>Formulário de contato estruturado em HTML, pronto para integração com serviços de envio.</p>
+              <a class="link" href="#" aria-label="Ver projeto Formulário (em breve)">Ver projeto →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" aria-labelledby="titulo-contato">
+      <div class="container">
+        <h2 id="titulo-contato">Contato</h2>
+        <p style="color: var(--muted); margin: -1rem 0 1.5rem; max-width: 520px;">
+          Ao enviar, o seu programa de e-mail abrirá com destino para
+          <a href="mailto:antoniomiltonaa19@gmail.com">antoniomiltonaa19@gmail.com</a>
+          e os dados do formulário no corpo da mensagem. É necessário ter um cliente de e-mail configurado no dispositivo.
+        </p>
+        <form action="mailto:antoniomiltonaa19@gmail.com?subject=Contato%20via%20portf%C3%B3lio" method="post" enctype="text/plain">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome">
+          </div>
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com">
+          </div>
+          <div>
+            <label for="telefone">Telefone (opcional)</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+          </div>
+          <div>
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" required placeholder="Escreva sua mensagem..."></textarea>
+          </div>
+          <button type="submit">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav class="social" aria-label="Redes sociais">
+        <a href="https://www.linkedin.com/in/antonio-santos-834593241" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/AntonioMilton" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:antoniomiltonaa19@gmail.com">E-mail</a>
+      </nav>
+      <p>&copy; 2026 Antonio. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
